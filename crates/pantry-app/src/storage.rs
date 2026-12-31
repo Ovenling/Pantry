@@ -1112,6 +1112,24 @@ pub(crate) mod tests {
             private_directory(&path).unwrap();
             Self(path)
         }
+
+        #[cfg(target_os = "linux")]
+        pub fn session_bus_config(&self) -> PathBuf {
+            // The Nix sandbox has no system session.conf.
+            let config = self.0.join("bus.conf");
+            let xml = r#"<busconfig>
+                <type>session</type>
+                <listen>unix:tmpdir=/tmp</listen>
+                <auth>EXTERNAL</auth>
+                <policy context="default">
+                    <allow own="*"/>
+                    <allow send_destination="*"/>
+                    <allow receive_sender="*"/>
+                </policy>
+            </busconfig>"#;
+            fs::write(&config, xml).unwrap();
+            config
+        }
     }
     impl Drop for Directory {
         fn drop(&mut self) {

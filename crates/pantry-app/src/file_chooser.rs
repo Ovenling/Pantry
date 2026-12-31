@@ -491,8 +491,7 @@ mod tests {
     impl Fixture {
         fn new(reply: Reply) -> Self {
             let directory = crate::storage::tests::Directory::new();
-            let config = directory.0.join("bus.conf");
-            std::fs::write(&config, format!("<busconfig><type>session</type><listen>unix:path={}</listen><auth>EXTERNAL</auth><policy context=\"default\"><allow own=\"*\"/><allow send_destination=\"*\"/><allow receive_sender=\"*\"/></policy></busconfig>", directory.0.join("bus").display())).unwrap();
+            let config = directory.session_bus_config();
             let mut child = Command::new("dbus-daemon")
                 .args(["--nofork", "--print-address=1"])
                 .arg(format!("--config-file={}", config.display()))

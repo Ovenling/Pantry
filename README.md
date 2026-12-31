@@ -234,7 +234,7 @@ Shaking repeats for the whole held drag, including outside Pantry, and settles w
 Setup registers a background launch at sign-in for this user. Disable it in
 Windows **Startup apps** if you prefer. Shelf commands still start Pantry on demand.
 
-Install `Pantry-0.1.0-x64-setup.exe` for the current user. Start contains only **Pantry Settings**.
+Install `Pantry-0.1.1-x64-setup.exe` for the current user. Start contains only **Pantry Settings**.
 On the final screen, **Add a shortcut to the desktop** is checked by default. The shortcut also opens Settings. The setup wizard starts Pantry in the background immediately. Click the
 tray icon to toggle Main Shelf or right-click it and choose **Quit Pantry** before
 an upgrade. No administrator access or Windows service is required.

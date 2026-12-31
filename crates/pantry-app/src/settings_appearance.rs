@@ -77,8 +77,7 @@ mod tests {
     #[test]
     fn portal_preference_changes_update_theme_and_absent_preference_uses_light() {
         let root = crate::storage::tests::Directory::new();
-        let bus_config = root.0.join("bus.conf");
-        std::fs::write(&bus_config, format!("<busconfig><type>session</type><listen>unix:path={}</listen><auth>EXTERNAL</auth><policy context=\"default\"><allow own=\"*\"/><allow send_destination=\"*\"/><allow receive_sender=\"*\"/></policy></busconfig>", root.0.join("bus").display())).unwrap();
+        let bus_config = root.session_bus_config();
         let mut child = Command::new("dbus-daemon")
             .args(["--nofork", "--print-address=1"])
             .arg(format!("--config-file={}", bus_config.display()))

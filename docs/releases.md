@@ -75,7 +75,7 @@ shelf persistence, in-place reinstallation and uninstallation. To run it,
 use a disposable Windows account with the source checkout and installer.
 
 ```powershell
-$version = '0.1.0'  # Set this to the installer version.
+$version = '0.1.1'  # Set this to the installer version.
 .\packaging\windows\check-installer.ps1 -Version $version -Installer ".\Pantry-$version-x64-setup.exe"
 ```
 
@@ -204,6 +204,10 @@ and `SHA256SUMS`. Only the publish job has `contents: write`. It checks
 the checksum list against the digest from assembly, verifies the exact
 file set and checks every uploaded digest before publishing. It uses
 `attestations: read` to verify the published release with `gh release verify`.
+
+The publisher retries draft lookup and attestation verification if GitHub
+needs time to show them. Each check allows up to two minutes of backoff.
+It never retries release creation, uploads or publication automatically.
 
 If an upload stops, rerun the failed publish job from the same run to reuse
 the original files. The publisher fills in missing assets on a matching

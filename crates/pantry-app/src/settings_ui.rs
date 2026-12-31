@@ -623,6 +623,8 @@ impl SettingsUi {
                                 if *scope == Scope::Global {
                                     ui.add_space(ovenling_ui::GAP_MD);
                                     egui::Frame::new().inner_margin(inset).show(ui, |ui| {
+                                        // Wide fallback fonts must not expand subsequent shelf rows.
+                                        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
                                         ovenling_ui::heading(ui, "Saved shelves");
                                     });
                                     ui.add_space(ovenling_ui::GAP_XS);

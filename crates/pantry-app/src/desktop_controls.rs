@@ -202,8 +202,11 @@ mod linux {
         fn tray_and_mouse_shakes_reach_the_owner_on_a_private_bus() {
             const FLAG: &str = "PANTRY_PRIVATE_TRAY_TEST";
             if std::env::var_os(FLAG).is_none() {
+                let directory = crate::storage::tests::Directory::new();
+                let config = directory.session_bus_config();
                 assert!(
                     std::process::Command::new("dbus-run-session")
+                        .arg(format!("--config-file={}", config.display()))
                         .arg("--")
                         .arg(std::env::current_exe().unwrap())
                         .arg("tray_and_mouse_shakes_reach_the_owner_on_a_private_bus")
