@@ -1,6 +1,6 @@
 # Pantry releases
 
-GitHub Releases provides the x86-64 packages for Debian 13, Ubuntu 26.04, Fedora 44 and Fedora 45.
+GitHub Releases provides the x86-64 packages for Debian 13, Ubuntu 26.04 and Fedora 44.
 Use the package that matches your distribution and release. For a downloaded DEB,
 run `sudo apt install ./<file>.deb` with the actual filename. For an RPM, use
 `sudo dnf install ./<file>.rpm`. The release manifest identifies each target,
@@ -68,9 +68,10 @@ Refresh `packaging/AVIF-NOTICES.txt` from the two upstream license files
 when you update these libraries.
 
 GitHub Actions checks the three executables' architecture, Windows subsystems
-and DLL imports. A fresh Windows runner verifies the installer digest, then
-tests installation, shortcut and browser registration, shelf persistence,
-in-place reinstallation and uninstallation. To run the same test locally,
+and DLL import names. Assembly verifies the installer checksum.
+
+The manual PowerShell test checks installation, shortcuts, browser registration,
+shelf persistence, in-place reinstallation and uninstallation. To run it,
 use a disposable Windows account with the source checkout and installer.
 
 ```powershell

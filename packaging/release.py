@@ -17,7 +17,6 @@ TARGETS = {
     "debian13": ("deb", "debian:13"),
     "ubuntu2604": ("deb", "ubuntu:26.04"),
     "fedora44": ("rpm", "fedora:44"),
-    "fedora45": ("rpm", "fedora:45"),
 }
 NIX_PACKAGES = ["pantry", "gnome-shell-extension-pantry"]
 SETTINGS = Path(".github/release.json")
