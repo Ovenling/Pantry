@@ -1,0 +1,13 @@
+/target/
+/.direnv/
+/result
+/result-browser/
+/result-*
+__pycache__/
+
+# Standalone development environment and local validation evidence.
+/.devenv/
+
+# Local development files
+/.codex/
+/.agents/

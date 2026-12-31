@@ -1,0 +1,2 @@
+tests/fixtures/previews/*.pdf binary
+/AGENTS.md export-ignore

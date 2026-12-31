@@ -1,0 +1,74 @@
+[workspace]
+members = [
+  "crates/pantry-core",
+  "crates/pantry-transfer",
+  "crates/pantry-platform",
+  "crates/pantry-ui",
+  "crates/pantry-app",
+  "crates/pantry-browser",
+  "crates/pantry-windows",
+]
+resolver = "3"
+
+[workspace.metadata.crane]
+name = "pantry"
+
+[workspace.package]
+license = "MIT"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+ovenling-windows = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c" }
+ovenling-wayland = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c" }
+ovenling-x11 = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c" }
+ovenling-hotkeys = { git = "https://github.com/Ovenling/ovenling-hotkeys", rev = "b6ff4d7caf80a61c8f5fcc870fb89a9bf6d83372", default-features = false }
+ovenling-shortcut-editor = { git = "https://github.com/Ovenling/ovenling-hotkeys", rev = "b6ff4d7caf80a61c8f5fcc870fb89a9bf6d83372" }
+ovenling-tray = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9c40fcc01250957ca27e998cb21bf7473" }
+ovenling-ui = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9c40fcc01250957ca27e998cb21bf7473" }
+pantry-core = { path = "crates/pantry-core" }
+pantry-transfer = { path = "crates/pantry-transfer" }
+pantry-platform = { path = "crates/pantry-platform" }
+pantry-ui = { path = "crates/pantry-ui" }
+pantry-browser = { path = "crates/pantry-browser" }
+eframe = { version = "=0.37.0", default-features = false, features = ["accesskit", "wayland", "x11"] }
+egui = { version = "=0.37.0", default-features = false }
+fontconfig = "=0.10.2"
+skrifa = "=0.44.0"
+color = "=0.3.3"
+emojis = "=0.9.0"
+brotli-decompressor = "=5.0.3"
+unicode-segmentation = "=1.13.3"
+percent-encoding = "2.3.2"
+url = "2.5.8"
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp", "gif", "ico", "bmp"] }
+clap = { version = "4.6", features = ["derive"] }
+clap_complete = { version = "=4.6.9", features = ["unstable-dynamic"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+raw-window-handle = "0.6"
+winit = { version = "=0.30.13", default-features = false, features = ["rwh_06", "wayland", "wayland-dlopen", "x11"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = 0
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+# Keep application code at release speed and reduce resident dependency code.
+[profile.release.package."*"]
+opt-level = "s"

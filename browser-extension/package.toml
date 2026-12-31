@@ -1,0 +1,9 @@
+slug = "send-to-pantry"
+name = "Send to Pantry"
+description = "Save pages, links, displayed images, and selected text to your local Pantry shelf."
+permissions = ["nativeMessaging", "storage", "activeTab", "scripting"]
+popup = "popup.html"
+files = ["background.mjs", "image.mjs", "shared.mjs", "toast.mjs", "popup.html", "popup.css", "popup.mjs"]
+icon_sizes = [16, 32, 48, 64, 128]
+icon_file = "{size}.png"
+icon_source = "assets/icons/{size}x{size}/ing.ovenl.pantry.png"

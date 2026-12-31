@@ -1,0 +1,9 @@
+{
+  "uuid": "ing.ovenl.pantry",
+  "name": "Pantry",
+  "description": "Optional native Wayland shelf placement and stacking for Pantry.",
+  "shell-version": ["50"],
+  "session-modes": ["user", "unlock-dialog"],
+  "version": 1,
+  "url": "https://ovenl.ing"
+}

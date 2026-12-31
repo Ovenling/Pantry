@@ -1,0 +1,22 @@
+[package]
+name = "pantry-browser"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.22.1"
+serde.workspace = true
+serde_json.workspace = true
+tempfile = "3"
+
+[lints]
+workspace = true
+
+[target.'cfg(windows)'.dependencies]
+pantry-windows = { path = "../pantry-windows" }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"] }

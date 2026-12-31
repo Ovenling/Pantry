@@ -1,0 +1,17 @@
+{
+  "app": "pantry",
+  "native": [
+    "debian13",
+    "ubuntu2604",
+    "fedora44",
+    "fedora45"
+  ],
+  "nixPackages": [
+    "pantry",
+    "gnome-shell-extension-pantry"
+  ],
+  "browserUpdates": {
+    "firefox": false,
+    "chrome": false
+  }
+}

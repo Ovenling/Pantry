@@ -1,0 +1,6 @@
+<windowRules>
+  <windowRule identifier="ing.ovenl.pantry">
+    <action name="ToggleAlwaysOnTop" />
+    <action name="ToggleOmnipresent" />
+  </windowRule>
+</windowRules>

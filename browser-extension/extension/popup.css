@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+body {
+  background: Canvas;
+  color: CanvasText;
+  margin: 0;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+select, button {
+  font: inherit;
+  min-height: 32px;
+}
+
+select {
+  width: 100%;
+}
+
+p {
+  margin: 8px 0 0;
+}
+
+p:empty {
+  display: none;
+}
+
+#send-status:empty {
+  display: block;
+  margin: 0;
+}
+
+button {
+  margin-top: 8px;
+}
+
+#send-page {
+  width: 100%;
+}

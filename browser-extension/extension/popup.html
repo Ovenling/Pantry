@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Send to Pantry</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.mjs"></script>
+  </head>
+  <body>
+    <label for="shelf">Destination shelf</label>
+    <select id="shelf" disabled aria-describedby="status">
+      <option>Loading shelves…</option>
+    </select>
+    <p id="status" role="status"></p>
+    <button id="retry" type="button" hidden>Retry</button>
+    <button id="send-page" type="button" disabled>Send page to Pantry</button>
+    <p id="send-status" role="status"></p>
+  </body>
+</html>

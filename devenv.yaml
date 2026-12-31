@@ -1,0 +1,7 @@
+inputs:
+  nixpkgs:
+    url: github:NixOS/nixpkgs/ec2d622de0773551768cf98f3fc50cbcc003b9c5
+  desktop-nixpkgs:
+    url: github:NixOS/nixpkgs/83199d0d373dd3ac2b9a1996b1d0263f76ab7a4c
+  devenv:
+    url: github:cachix/devenv/a86a087d250cbae59adb95627bc4aa3069a87e6c?dir=src/modules

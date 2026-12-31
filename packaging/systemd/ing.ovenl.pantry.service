@@ -1,0 +1,16 @@
+[Unit]
+Description=Pantry shelf daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=|WAYLAND_DISPLAY
+ConditionEnvironment=|DISPLAY
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/pantry --daemon
+ExecStop=/usr/bin/pantry --stop-daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

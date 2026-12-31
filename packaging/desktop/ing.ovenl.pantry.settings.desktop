@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pantry Settings
+Comment=Configure Pantry defaults and shelf settings
+Exec=pantry settings
+Icon=ing.ovenl.pantry
+Terminal=false
+Categories=Settings;Utility;
+StartupWMClass=ing.ovenl.pantry.settings

@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --frozen --release --workspace --bins
+
+override_dh_auto_test:
+	cargo test --frozen --release -p pantry-core -p pantry-transfer -- --test-threads=1
+
+override_dh_auto_install:
+	bash packaging/install-native.sh "$(CURDIR)/debian/pantry" /usr/lib
+
+# The package owns the graphical-session.target.wants link.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable
