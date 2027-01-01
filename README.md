@@ -11,6 +11,8 @@
 
 A compact place for things on their way somewhere. Drop or paste files, images, text, and links into a resizable **640 × 400** window, then **copy**, **drag**, or **delete** them. The shelf uses a regular color theme, a centered name, and rounded corners. Drag any edge or corner to resize. Scroll to browse items; use Ctrl+wheel to change item size. At the smallest size, items become preview rows that fill a column from top to bottom before wrapping into another column.
 
+![Pantry’s Outing checklist shelf with notes, a color swatch, an image, a file and a link](docs/images/screenshot.webp)
+
 Pantry is a Rust/egui application for Linux and Windows. One persistent daemon owns every shelf window. Each named shelf keeps its own contents, preview cache, and Undo/Redo history while hidden. Contents and jar order survive quitting, logout, and crashes. A pin dragged from Rolling Pin stays on the shelf as a PNG even after you close the pin. Other files and folders remain references to their original locations, and Delete never removes those originals.
 
 ## Run
