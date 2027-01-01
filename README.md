@@ -7,7 +7,7 @@
 > This project is still in early development. Bugs, incomplete features, and
 > breaking changes are likely before 1.0.
 
-[Release downloads and Nix installation](docs/releases.md)
+[Release downloads](docs/releases.md) · [NixOS](#install-on-nixos)
 
 A compact place for things on their way somewhere. Drop or paste files, images, text, and links into a resizable **640 × 400** window, then **copy**, **drag**, or **delete** them. The shelf uses a regular color theme, a centered name, and rounded corners. Drag any edge or corner to resize. Scroll to browse items; use Ctrl+wheel to change item size. At the smallest size, items become preview rows that fill a column from top to bottom before wrapping into another column.
 
@@ -524,6 +524,66 @@ images, selected text, and the current page in Firefox and Chrome. The toolbar
 popup also sends the current page and selects the destination shelf. Right-click
 sends show a toast and the popup shows inline status. Sends default to **Main
 Shelf**. See [browser setup and troubleshooting](browser-extension/README.md).
+
+## Install on NixOS
+
+These steps assume an existing NixOS flake. While the repository is private,
+Nix needs GitHub read access to `Ovenling/Pantry` even when using Cachix.
+
+**Without Cachix**, go straight to the installation steps below. Nix uses
+your configured caches and builds any missing packages locally.
+
+**With Cachix**, [enable the Ovenling cache](#enable-cachix-on-nixos) first.
+Then follow the same steps. On x86-64 Linux, Nix can download a matching
+build. Keep the app’s pinned inputs to maximize cache hits.
+
+Add this input at the top level of your system’s `flake.nix`.
+
+```nix
+inputs.pantry.url = "github:Ovenling/Pantry/v0.1.1";
+```
+
+Bind the inputs in your existing `outputs` function with
+`outputs = inputs@{ nixpkgs, ... }: ...`. Add the following entries to
+your host’s `nixpkgs.lib.nixosSystem` module list, keeping your other modules.
+
+```nix
+modules = [
+  ./configuration.nix
+  inputs.pantry.nixosModules.default
+  { programs.pantry.enable = true; }
+];
+```
+
+From the flake directory, replace `HOST` with the name under
+`nixosConfigurations` and apply the configuration.
+
+```sh
+sudo nixos-rebuild switch --flake .#HOST
+```
+
+Keep the updated `flake.lock`. Run `pantry toggle` to open the default shelf.
+
+### Enable Cachix on NixOS
+
+This optional step trusts Ovenling’s signing key system-wide. Do it once
+for all Ovenling apps. Add these settings inside `configuration.nix`,
+appending to existing lists if present. The cache is public and needs no token.
+
+```nix
+nix.settings.substituters = [ "https://ovenling.cachix.org" ];
+nix.settings.trusted-public-keys = [
+  "ovenling.cachix.org-1:vqCffyVwImYT90BabnmfjphNsqCeiFj7KHYtrf/by10="
+];
+```
+
+Before adding the app, rebuild with your host name and check that both
+the URL and the signing key appear in the output.
+
+```sh
+sudo nixos-rebuild switch --flake .#HOST
+grep -F ovenling.cachix.org /etc/nix/nix.conf
+```
 
 ## NixOS and Home Manager
 

@@ -9,6 +9,9 @@ source commit and package checksum. The SPDX SBOM describes the release source.
 You can verify a downloaded package using `gh release verify-asset TAG FILE -R
 OWNER/pantry` or check all downloaded files against `SHA256SUMS`.
 
+GitHub provides the tagged application source as ZIP and tar.gz downloads.
+These generated downloads are outside the release manifest and `SHA256SUMS`.
+
 ## Windows x64
 
 Download `Pantry-VERSION-x64-setup.exe` from the same release as the
@@ -161,10 +164,10 @@ defaults, import `inputs.pantry.nixosModules.pantry` in NixOS or
 `programs.pantry.enable` and `programs.pantry.settings`. See the
 [installation examples](../README.md#nixos-and-home-manager).
 
-Replace `OWNER` and `TAG` with the GitHub owner and version tag.
+For a standalone user profile, run the following command.
 
 ```sh
-nix profile add github:OWNER/pantry/TAG#pantry
+nix profile add github:Ovenling/Pantry/v0.1.1#pantry
 ```
 
 On GNOME Shell 50, install the separate `#gnome-shell-extension-pantry`
@@ -176,10 +179,7 @@ For a declarative setup, add the release flake as an input and use
 `environment.systemPackages` or `home.packages`. Commit your configuration's
 `flake.lock` to record the exact revision and locked dependencies.
 
-Cachix is optional. If the publisher advertises a Cachix cache, you can add its
-URL and signing key to Nix's trusted substituters and public keys to download
-matching builds. A `nixpkgs` input override can change the derivation and require
-a local build.
+See [Install on NixOS](../README.md#install-on-nixos) for the flake input, installation steps and optional Ovenling Cachix configuration.
 
 ## Build and publish
 
@@ -199,7 +199,7 @@ a local build.
 
 The Windows job passes its SHA-256 separately from the file. Assembly
 checks the Windows installer, native packages and Nix outputs against the pinned
-commit and version, then adds the source archive, SPDX inventory, manifest
+commit and version, then adds the SPDX inventory, manifest
 and `SHA256SUMS`. Only the publish job has `contents: write`. It checks
 the checksum list against the digest from assembly, verifies the exact
 file set and checks every uploaded digest before publishing. It uses
